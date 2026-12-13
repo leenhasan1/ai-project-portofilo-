@@ -18,10 +18,9 @@ from sklearn.preprocessing import StandardScaler
 app = Flask(__name__)
 CORS(app)
 
-BASE_DIR = os.getcwd()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "sample_meals_100g.csv")
-MODEL_DIR = os.path.join(BASE_DIR, "models")
-MODEL_PATH = os.path.join(MODEL_DIR, "meal_matcher.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "meal_matcher.pkl")
 
 BASIS_LABEL = "per_100g"
 UI_NOTE = "ملاحظة: جميع القيم الغذائية ومعايير التوافق محسوبة لكل 100 غرام من الصنف الغذائي وفق المعايير التغذوية الإرشادية المعتمدة."
